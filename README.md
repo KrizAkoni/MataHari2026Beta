@@ -11,7 +11,7 @@ To ensure you are using a stable version of **MataHari2026Beta** while developme
 
 *Note: If you download the repository using the green "Code -> Download ZIP" button on the main page, you may get unstable or unfinished development code.* Latest bug fixes below:
 
-11DEC2026: Fixed a bug that stranded ball in saucer during a tilt.
+11DEC2026: Fixed a bug that stranded ball in saucer during a tilt or attract mode.
 
 7AUG2026: Adjusted SAUCER switch timer.
 

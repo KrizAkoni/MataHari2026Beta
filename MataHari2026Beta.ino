@@ -1541,6 +1541,13 @@ int RunAttractMode(int curState, boolean curStateChanged) {
 //  lastPlayerUpSound = CurrentTime;
 //  PlaySoundEffect(SOUND_EFFECT_ADD_PLAYER);
 //}
+//Clear saucer if ball gets here after boot but not during a game
+  if (RPU_ReadSingleSwitchState(SW_SAUCER)) {
+    if (CurrentTime - SaucerLastKickTime > 2000) {
+      RPU_PushToSolenoidStack(SOL_SAUCER, 5, true);
+      SaucerLastKickTime = CurrentTime; // Reset the safety window
+    } 
+  }
 
 //==================================================
 // Attract head display logic
