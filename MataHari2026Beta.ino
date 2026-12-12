@@ -1053,10 +1053,7 @@ boolean AddPlayer(boolean resetNumPlayers = false) {
   RPU_SetLampState(APRON_CREDIT, (Credits || FreePlayMode));
   if (Credits < 1 && !FreePlayMode) return false;
   if (resetNumPlayers) CurrentNumPlayers = 0;
-  // if (CurrentNumPlayers >= 4) return false;
 
-  // if (Credits < 1 && !FreePlayMode) return false;
-  // if (resetNumPlayers) CurrentNumPlayers = 0;
   if (CurrentNumPlayers >= 4 || (CurrentNumPlayers >= 2 && !MaximumNumber4Players)) return false;
 
   CurrentNumPlayers += 1;
@@ -3351,6 +3348,13 @@ int RunGamePlayMode(int curState, boolean curStateChanged) {
     // We're tilted, so just wait for outhole
     while ( (switchHit = RPU_PullFirstFromSwitchStack()) != SWITCH_STACK_EMPTY ) {
       switch (switchHit) {
+        //Clear Saucer Safely (with a 2-second delay between kicks)
+        case SW_SAUCER:
+          if (CurrentTime - SaucerLastKickTime > 2000) {
+          RPU_PushToSolenoidStack(SOL_SAUCER, 5, true);
+          SaucerLastKickTime = CurrentTime; // Reset the safety window
+          } 
+          break;
         case SW_SELF_TEST_SWITCH:
           returnState = MACHINE_STATE_TEST_LAMPS;
           SetLastSelfTestChangedTime(CurrentTime);
